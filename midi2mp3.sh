@@ -36,6 +36,9 @@ if (( $# == 3 )); then
     options+=(-c "$work/font.cfg")
 fi
 
+printf '%s\n' 'drumset 0' 'altassign 42 44 46' > "$work/hihat.cfg"
+options+=(-c "$work/hihat.cfg")
+
 timidity "${options[@]}" -o "$work/full.wav" "$input"
 timidity "${options[@]}" -Q 0,-10 -o "$work/drums.wav" "$input"
 
